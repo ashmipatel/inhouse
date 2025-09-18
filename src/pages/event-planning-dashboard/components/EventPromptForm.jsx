@@ -6,21 +6,53 @@ import Button from '../../../components/ui/Button';
 const EventPromptForm = ({ onGenerate, isGenerating }) => {
   const [prompt, setPrompt] = useState('');
   const [eventType, setEventType] = useState('');
+  const [eventTone, setEventTone] = useState('');
   const [errors, setErrors] = useState({});
 
   const eventTypes = [
-    'Corporate Conference',
-    'Wedding Celebration',
-    'Birthday Party',
-    'Product Launch',
-    'Academic Seminar',
-    'Networking Event',
-    'Charity Fundraiser',
-    'Music Concert',
-    'Art Exhibition',
-    'Sports Tournament'
+    { value: 'corporate-conference', label: 'Corporate Conference', tone: 'formal' },
+    { value: 'wedding-celebration', label: 'Wedding Celebration', tone: 'formal' },
+    { value: 'birthday-party', label: 'Birthday Party', tone: 'friendly' },
+    { value: 'product-launch', label: 'Product Launch', tone: 'professional' },
+    { value: 'academic-seminar', label: 'Academic Seminar', tone: 'formal' },
+    { value: 'networking-event', label: 'Networking Event', tone: 'professional' },
+    { value: 'charity-fundraiser', label: 'Charity Fundraiser', tone: 'friendly' },
+    { value: 'music-concert', label: 'Music Concert', tone: 'informal' },
+    { value: 'art-exhibition', label: 'Art Exhibition', tone: 'professional' },
+    { value: 'sports-tournament', label: 'Sports Tournament', tone: 'informal' }
   ];
 
+  const validateDescription = (text) => {
+    // Remove extra whitespace and check for meaningful content
+    const cleanText = text.trim().replace(/\s+/g, ' ');
+    
+    // Check for minimum meaningful words
+    const words = cleanText.split(' ').filter(word => word.length > 2);
+    if (words.length < 5) {
+      return 'Please provide a more detailed description with at least 5 meaningful words';
+    }
+    
+    // Check for spam or repetitive content
+    const uniqueWords = new Set(words.map(word => word.toLowerCase()));
+    if (uniqueWords.size < words.length * 0.6) {
+      return 'Please avoid repetitive content and provide a varied description';
+    }
+    
+    // Check for inappropriate content patterns
+    const inappropriatePatterns = [
+      /(.)\1{4,}/g, // Repeated characters
+      /^[^a-zA-Z]*$/g, // Only special characters/numbers
+      /test+\s*test+/gi, // Test spam
+    ];
+    
+    for (const pattern of inappropriatePatterns) {
+      if (pattern.test(cleanText)) {
+        return 'Please provide a professional event description';
+      }
+    }
+    
+    return null;
+  };
   const validateForm = () => {
     const newErrors = {};
     
@@ -28,6 +60,11 @@ const EventPromptForm = ({ onGenerate, isGenerating }) => {
       newErrors.prompt = 'Please describe your event vision';
     } else if (prompt?.trim()?.length < 20) {
       newErrors.prompt = 'Please provide more details (minimum 20 characters)';
+    } else {
+      const descriptionError = validateDescription(prompt);
+      if (descriptionError) {
+        newErrors.prompt = descriptionError;
+      }
     }
     
     if (!eventType) {
@@ -41,16 +78,22 @@ const EventPromptForm = ({ onGenerate, isGenerating }) => {
   const handleSubmit = (e) => {
     e?.preventDefault();
     if (validateForm()) {
+      const selectedEventType = eventTypes.find(type => type.value === eventType);
       onGenerate({
         prompt: prompt?.trim(),
         eventType,
+        eventTone: selectedEventType?.tone || 'professional',
         timestamp: new Date()?.toISOString()
       });
     }
   };
 
   const handlePromptChange = (e) => {
-    setPrompt(e?.target?.value);
+    const value = e?.target?.value;
+    // Limit input length and sanitize
+    if (value.length <= 1000) {
+      setPrompt(value);
+    }
     if (errors?.prompt) {
       setErrors(prev => ({ ...prev, prompt: '' }));
     }
@@ -58,15 +101,19 @@ const EventPromptForm = ({ onGenerate, isGenerating }) => {
 
   const handleEventTypeChange = (e) => {
     setEventType(e?.target?.value);
+    const selectedType = eventTypes.find(type => type.value === e?.target?.value);
+    if (selectedType) {
+      setEventTone(selectedType.tone);
+    }
     if (errors?.eventType) {
       setErrors(prev => ({ ...prev, eventType: '' }));
     }
   };
 
   const examplePrompts = [
-    "Plan a tech startup product launch for 200 attendees with networking sessions and live demos",
-    "Organize a sustainable wedding celebration for 150 guests with outdoor ceremony and eco-friendly catering",
-    "Create a corporate annual conference with keynote speakers, breakout sessions, and team building activities"
+    "Plan a tech startup product launch for 200 attendees in Mumbai with networking sessions, live demos, and media coverage",
+    "Organize a traditional wedding celebration for 300 guests in Delhi with outdoor ceremony, cultural performances, and vegetarian catering",
+    "Create a corporate annual conference in Bangalore with keynote speakers, breakout sessions, team building activities, and awards ceremony"
   ];
 
   return (
@@ -95,7 +142,7 @@ const EventPromptForm = ({ onGenerate, isGenerating }) => {
           >
             <option value="">Select event type...</option>
             {eventTypes?.map((type) => (
-              <option key={type} value={type}>{type}</option>
+              <option key={type.value} value={type.value}>{type.label}</option>
             ))}
           </select>
           {errors?.eventType && (
@@ -111,8 +158,9 @@ const EventPromptForm = ({ onGenerate, isGenerating }) => {
           <textarea
             value={prompt}
             onChange={handlePromptChange}
-            placeholder="Describe your event vision in detail... Include audience size, venue preferences, key activities, budget range, and any special requirements."
+            placeholder="Describe your event vision in detail... Include audience size, Indian city preference, venue type, key activities, budget range in Indian Rupees, and any special requirements."
             rows={6}
+            maxLength={1000}
             className={`w-full px-3 py-2 border rounded-md bg-input text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring resize-none ${
               errors?.prompt ? 'border-error' : 'border-border'
             }`}
@@ -122,7 +170,7 @@ const EventPromptForm = ({ onGenerate, isGenerating }) => {
               <p className="text-sm text-error">{errors?.prompt}</p>
             ) : (
               <p className="text-xs text-muted-foreground">
-                {prompt?.length}/500 characters
+                {prompt?.length}/1000 characters
               </p>
             )}
           </div>

@@ -28,6 +28,7 @@ const BudgetCalculator = () => {
   const [scenarios, setScenarios] = useState([]);
   const [activeScenario, setActiveScenario] = useState(0);
   const [showComparison, setShowComparison] = useState(false);
+  const [comparisonError, setComparisonError] = useState(null);
 
   const {
     notifications,
@@ -133,6 +134,7 @@ const BudgetCalculator = () => {
       return;
     }
 
+    try {
     const newScenario = {
       id: Date.now(),
       name: `Scenario ${scenarios?.length + 1}`,
@@ -142,18 +144,32 @@ const BudgetCalculator = () => {
     };
 
     setScenarios(prev => [...prev, newScenario]);
+    setComparisonError(null);
     showSuccess('Scenario added to comparison!');
+    } catch (error) {
+      console.error('Error adding scenario:', error);
+      setComparisonError('Failed to add scenario to comparison');
+      showError('Failed to add scenario. Please try again.');
+    }
   };
 
   const handleRemoveScenario = (index) => {
+    try {
     setScenarios(prev => prev?.filter((_, i) => i !== index));
     if (activeScenario >= scenarios?.length - 1) {
       setActiveScenario(Math.max(0, scenarios?.length - 2));
     }
+    setComparisonError(null);
     showInfo('Scenario removed from comparison');
+    } catch (error) {
+      console.error('Error removing scenario:', error);
+      setComparisonError('Failed to remove scenario');
+      showError('Failed to remove scenario. Please try again.');
+    }
   };
 
   const handleSelectScenario = (index) => {
+    try {
     setActiveScenario(index);
     const scenario = scenarios?.[index];
     if (scenario) {
@@ -165,6 +181,12 @@ const BudgetCalculator = () => {
         miscellaneous: scenario?.miscellaneous,
         grandTotal: scenario?.grandTotal
       });
+      setComparisonError(null);
+    }
+    } catch (error) {
+      console.error('Error selecting scenario:', error);
+      setComparisonError('Failed to load selected scenario');
+      showError('Failed to load scenario. Please try again.');
     }
   };
 
@@ -239,6 +261,15 @@ const BudgetCalculator = () => {
 
               {/* Comparison Panel */}
               {showComparison && (
+                <div>
+                  {comparisonError && (
+                    <div className="mb-4 p-4 bg-error/10 border border-error/20 rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <Icon name="AlertTriangle" size={16} className="text-error" />
+                        <span className="text-sm text-error">{comparisonError}</span>
+                      </div>
+                    </div>
+                  )}
                 <BudgetComparison
                   scenarios={scenarios}
                   onAddScenario={handleAddScenario}
@@ -246,6 +277,7 @@ const BudgetCalculator = () => {
                   onSelectScenario={handleSelectScenario}
                   activeScenario={activeScenario}
                 />
+                </div>
               )}
             </div>
 

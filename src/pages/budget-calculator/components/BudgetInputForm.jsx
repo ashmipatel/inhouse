@@ -14,16 +14,18 @@ const BudgetInputForm = ({
   const [activeSection, setActiveSection] = useState('basic');
 
   const cityOptions = [
-    { value: 'new-york', label: 'New York, NY', description: 'High cost metropolitan area' },
-    { value: 'los-angeles', label: 'Los Angeles, CA', description: 'Premium West Coast pricing' },
-    { value: 'chicago', label: 'Chicago, IL', description: 'Moderate Midwest pricing' },
-    { value: 'houston', label: 'Houston, TX', description: 'Competitive Southern rates' },
-    { value: 'phoenix', label: 'Phoenix, AZ', description: 'Affordable Southwest pricing' },
-    { value: 'philadelphia', label: 'Philadelphia, PA', description: 'Mid-Atlantic standard rates' },
-    { value: 'san-antonio', label: 'San Antonio, TX', description: 'Budget-friendly options' },
-    { value: 'san-diego', label: 'San Diego, CA', description: 'Premium coastal pricing' },
-    { value: 'dallas', label: 'Dallas, TX', description: 'Competitive metropolitan rates' },
-    { value: 'austin', label: 'Austin, TX', description: 'Growing market pricing' }
+    { value: 'mumbai', label: 'Mumbai, Maharashtra', description: 'Premium metropolitan pricing' },
+    { value: 'delhi', label: 'New Delhi, Delhi', description: 'High-end capital city rates' },
+    { value: 'bangalore', label: 'Bangalore, Karnataka', description: 'IT hub premium pricing' },
+    { value: 'hyderabad', label: 'Hyderabad, Telangana', description: 'Growing tech city rates' },
+    { value: 'chennai', label: 'Chennai, Tamil Nadu', description: 'South India metropolitan pricing' },
+    { value: 'kolkata', label: 'Kolkata, West Bengal', description: 'Cultural capital moderate rates' },
+    { value: 'pune', label: 'Pune, Maharashtra', description: 'Educational hub competitive rates' },
+    { value: 'ahmedabad', label: 'Ahmedabad, Gujarat', description: 'Commercial center affordable rates' },
+    { value: 'jaipur', label: 'Jaipur, Rajasthan', description: 'Heritage city moderate pricing' },
+    { value: 'surat', label: 'Surat, Gujarat', description: 'Diamond city budget-friendly rates' },
+    { value: 'lucknow', label: 'Lucknow, Uttar Pradesh', description: 'Cultural city affordable rates' },
+    { value: 'kanpur', label: 'Kanpur, Uttar Pradesh', description: 'Industrial city competitive rates' }
   ];
 
   const eventTypeOptions = [

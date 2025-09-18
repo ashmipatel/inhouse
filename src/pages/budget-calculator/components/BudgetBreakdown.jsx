@@ -24,9 +24,9 @@ const BudgetBreakdown = ({
   };
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     })?.format(amount);
@@ -45,51 +45,53 @@ const BudgetBreakdown = ({
 
     // Base pricing multipliers by city
     const cityMultipliers = {
-      'new-york': 1.5,
-      'los-angeles': 1.4,
-      'san-diego': 1.3,
-      'chicago': 1.1,
-      'philadelphia': 1.1,
-      'houston': 0.9,
-      'dallas': 0.9,
-      'phoenix': 0.8,
-      'san-antonio': 0.8,
-      'austin': 1.0
+      'mumbai': 1.5,
+      'delhi': 1.4,
+      'bangalore': 1.3,
+      'hyderabad': 1.1,
+      'chennai': 1.1,
+      'kolkata': 0.9,
+      'pune': 1.0,
+      'ahmedabad': 0.8,
+      'jaipur': 0.9,
+      'surat': 0.7,
+      'lucknow': 0.8,
+      'kanpur': 0.7
     };
 
     // Base venue costs
     const venueCosts = {
-      'hotel-ballroom': 2000,
-      'conference-center': 1500,
-      'restaurant': 1200,
-      'outdoor-venue': 800,
-      'community-center': 500,
-      'university-hall': 600,
-      'banquet-hall': 1000,
-      'rooftop-venue': 1800
+      'hotel-ballroom': 50000,
+      'conference-center': 35000,
+      'restaurant': 25000,
+      'outdoor-venue': 20000,
+      'community-center': 12000,
+      'university-hall': 15000,
+      'banquet-hall': 30000,
+      'rooftop-venue': 45000
     };
 
     // Base catering costs per person
     const cateringCosts = {
-      'full-service': 85,
-      'buffet': 45,
-      'cocktail': 35,
-      'plated-dinner': 75,
-      'box-lunch': 25,
-      'coffee-break': 15,
+      'full-service': 1500,
+      'buffet': 800,
+      'cocktail': 600,
+      'plated-dinner': 1200,
+      'box-lunch': 400,
+      'coffee-break': 250,
       'no-catering': 0
     };
 
     // Additional services costs
     const serviceCosts = {
-      'av-equipment': 800,
-      'photography': 1200,
-      'music': 600,
-      'flowers': 400,
-      'security': 300,
-      'parking': 200,
-      'registration': 150,
-      'transportation': 500
+      'av-equipment': 20000,
+      'photography': 30000,
+      'music': 15000,
+      'flowers': 10000,
+      'security': 8000,
+      'parking': 5000,
+      'registration': 3000,
+      'transportation': 12000
     };
 
     const cityMultiplier = cityMultipliers?.[formData?.city] || 1.0;
@@ -139,8 +141,8 @@ const BudgetBreakdown = ({
     // Calculate miscellaneous costs
     const contingency = Math.round((venueCost + cateringCost + serviceFee + taxAmount + 
       servicesItems?.reduce((sum, item) => sum + item?.cost, 0)) * 0.1); // 10% contingency
-    const permits = formData?.eventType === 'outdoor-venue' ? Math.round(200 * cityMultiplier) : 0;
-    const insurance = Math.round(150 * cityMultiplier);
+    const permits = formData?.eventType === 'outdoor-venue' ? Math.round(5000 * cityMultiplier) : 0;
+    const insurance = Math.round(3000 * cityMultiplier);
 
     const miscellaneousItems = [
       { name: 'Contingency (10%)', cost: contingency, description: 'Unexpected expenses buffer' },

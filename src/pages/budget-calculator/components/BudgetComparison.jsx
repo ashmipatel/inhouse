@@ -12,9 +12,9 @@ const BudgetComparison = ({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     })?.format(amount);
@@ -202,7 +202,7 @@ const BudgetComparison = ({
                     <div>
                       <p className="text-muted-foreground">City</p>
                       <p className="font-medium text-foreground">
-                        {scenario?.formData?.city?.replace('-', ' ') || 'Not specified'}
+                        {scenario?.formData?.city?.replace('-', ' ')?.replace(/\b\w/g, l => l?.toUpperCase()) || 'Not specified'}
                       </p>
                     </div>
                     <div>

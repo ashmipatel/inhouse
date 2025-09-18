@@ -25,14 +25,15 @@ const EventPlanDetails = () => {
       
       // Simulate API call
       setTimeout(() => {
+        try {
         const mockEventData = {
           id: 'evt_001',
-          name: 'Annual Tech Conference 2025',
+          name: 'Annual Tech Conference Mumbai 2025',
           date: '2025-03-15',
           time: '09:00',
-          location: 'Grand Convention Center, San Francisco',
+          location: 'Grand Convention Center, Mumbai',
           attendees: 500,
-          budget: 75000,
+          budget: 2500000,
           status: 'planning',
           contacts: [
             {
@@ -211,6 +212,11 @@ const EventPlanDetails = () => {
         setIsLoading(false);
         
         showInfo('Event plan loaded successfully');
+        } catch (error) {
+          console.error('Error loading event data:', error);
+          showError('Failed to load event plan. Please refresh the page.');
+          setIsLoading(false);
+        }
       }, 1000);
     };
 
